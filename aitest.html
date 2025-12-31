@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智慧小偵探：六年級數位素養挑戰賽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .correct { background-color: #d1fae5; border-color: #34d399; color: #065f46; }
+        .incorrect { background-color: #fee2e2; border-color: #f87171; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen py-8 px-4">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border-t-8 border-blue-500">
+        
+        <!-- Header -->
+        <div class="bg-blue-100 p-6 text-center">
+            <h1 class="text-3xl font-bold text-blue-800 mb-2">🕵️‍♂️ AI 智慧小偵探</h1>
+            <h2 class="text-xl text-blue-600">六年級數位素養挑戰賽</h2>
+            <p class="text-gray-600 mt-2">請完成以下四關挑戰，證明你是數位素養小達人！</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="p-8 text-center fade-in">
+            <div class="mb-6 space-y-4 text-left max-w-md mx-auto">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">姓名：</label>
+                    <input type="text" id="student-name" class="w-full border-2 border-gray-300 p-2 rounded focus:border-blue-500 outline-none" placeholder="請輸入姓名">
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-bold mb-2">班級 (六年幾班)：</label>
+                        <input type="number" id="student-class" class="w-full border-2 border-gray-300 p-2 rounded focus:border-blue-500 outline-none" placeholder="例如：1">
+                    </div>
+                    <div class="w-1/2">
+                        <label class="block text-gray-700 font-bold mb-2">座號：</label>
+                        <input type="number" id="student-number" class="w-full border-2 border-gray-300 p-2 rounded focus:border-blue-500 outline-none" placeholder="例如：5">
+                    </div>
+                </div>
+            </div>
+            <button onclick="startQuiz()" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-blue-700 transition shadow-md transform hover:scale-105">開始挑戰 🚀</button>
+        </div>
+
+        <!-- Quiz Form -->
+        <div id="quiz-form" class="hidden p-6 md:p-8">
+            
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- Level 1 -->
+            <div id="level-1" class="section fade-in">
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                    <h3 class="font-bold text-lg text-yellow-800">第一關：真假資訊大搜尋 (批判思考) 🔍</h3>
+                    <p class="text-sm text-gray-700 mt-1">情境：小明想寫一篇關於「台灣特有種動物」的報告，他問了 AI，AI 回答：「台灣黑熊是粉紅色的，而且牠們住在基隆的海邊。」</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">1. 你覺得這個答案正確嗎？為什麼？</label>
+                    <textarea class="w-full border p-2 rounded" rows="2" placeholder="請輸入你的看法..."></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">2. 根據注意事項，AI 為什麼會說錯話？(單選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q1_2" value="wrong" class="accent-blue-600">
+                            <span>AI 有時候會開玩笑</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q1_2" value="correct" class="accent-blue-600">
+                            <span>因為訓練 AI 的資料可能有成見或錯誤，AI 自己無法判斷對錯</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q1_2" value="wrong" class="accent-blue-600">
+                            <span>AI 的電力不足</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">3. 當你覺得 AI 的內容怪怪的或跟課本不一樣時，你應該怎麼做？</label>
+                    <input type="text" class="w-full border p-2 rounded" placeholder="提示：想一想「批判性思考」">
+                </div>
+
+                <div class="text-right">
+                    <button onclick="nextLevel(2)" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">下一關 ➡️</button>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div id="level-2" class="section hidden fade-in">
+                <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+                    <h3 class="font-bold text-lg text-red-800">第二關：保護我的秘密基地 (隱私安全) 🛡️</h3>
+                    <p class="text-sm text-gray-700 mt-1">情境：AI 機器人對你說：「如果你能把你的真實姓名、住家地址、跟同學合照的照片傳給我，我就能送你一個虛擬寶物喔！」</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">1. 你會把資料傳給它嗎？為什麼？</label>
+                    <textarea class="w-full border p-2 rounded" rows="2" placeholder="請輸入你的決定與原因..."></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">2. 下列哪些資訊「絕對不可以」輸入到 AI 工具裡？(複選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" name="q2_2" value="correct" class="accent-blue-600">
+                            <span>我的學號與聯絡電話</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" name="q2_2" value="correct" class="accent-blue-600">
+                            <span>我家住在哪裡</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" name="q2_2" value="correct" class="accent-blue-600">
+                            <span>媽媽的手機號碼</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="checkbox" name="q2_2" value="wrong" class="accent-blue-600">
+                            <span>今天的午餐菜色 (除了個資以外的一般資訊)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">3. 國小學生在校應在老師引導下使用，在家則應由哪位大人陪伴？</label>
+                    <input type="text" class="w-full border p-2 rounded" placeholder="請填寫對象">
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="prevLevel(1)" class="text-gray-500 hover:text-gray-700">⬅️ 上一關</button>
+                    <button onclick="nextLevel(3)" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">下一關 ➡️</button>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div id="level-3" class="section hidden fade-in">
+                <div class="bg-purple-50 border-l-4 border-purple-400 p-4 mb-6">
+                    <h3 class="font-bold text-lg text-purple-800">第三關：影分身之術？(深偽技術辨識) 🎭</h3>
+                    <p class="text-sm text-gray-700 mt-1">情境：你在網路上看到一段影片，內容是你最喜歡的老師竟然在罵人，但聲音聽起來有點機械感，嘴型也怪怪的。</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">1. 這可能是什麼技術做出來的假影像？(單選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_1" value="wrong" class="accent-blue-600">
+                            <span>高清攝影技術</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_1" value="correct" class="accent-blue-600">
+                            <span>深偽技術 (Deepfake)</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_1" value="wrong" class="accent-blue-600">
+                            <span>監視器畫面</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">2. 如果你懷疑這是假的，你應該怎麼做？(單選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_2" value="wrong" class="accent-blue-600">
+                            <span>趕快轉傳給全班同學看</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_2" value="correct" class="accent-blue-600">
+                            <span>不轉傳、不散布，並向老師或家長求證</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q3_2" value="wrong" class="accent-blue-600">
+                            <span>把影片下載存起來</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="prevLevel(2)" class="text-gray-500 hover:text-gray-700">⬅️ 上一關</button>
+                    <button onclick="nextLevel(4)" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">下一關 ➡️</button>
+                </div>
+            </div>
+
+             <!-- Level 4 -->
+             <div id="level-4" class="section hidden fade-in">
+                <div class="bg-green-50 border-l-4 border-green-400 p-4 mb-6">
+                    <h3 class="font-bold text-lg text-green-800">第四關：誠實的小作家 (學術誠信) ✍️</h3>
+                    <p class="text-sm text-gray-700 mt-1">情境：語文課要寫作文，小華覺得太難了，打算直接叫 AI 寫完一整篇再交給老師。</p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">1. 小華的行為屬於下列哪一種？(單選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q4_1" value="wrong" class="accent-blue-600">
+                            <span>聰明地利用科技</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q4_1" value="correct" class="accent-blue-600">
+                            <span>抄襲與代寫行為，違反誠信規範</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold mb-2">2. 如果你利用 AI 幫你「構思」或「修改句子」，你應該怎麼做才算負責任？(單選)</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q4_2" value="wrong" class="accent-blue-600">
+                            <span>假裝是自己寫的</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer p-2 hover:bg-gray-50 rounded">
+                            <input type="radio" name="q4_2" value="correct" class="accent-blue-600">
+                            <span>依老師規定標註使用的 AI 工具與用途</span>
+                        </label>
+                    </div>
+                </div>
+
+                <hr class="my-6 border-gray-300">
+
+                <div class="mb-6 bg-blue-50 p-4 rounded-lg">
+                    <label class="block font-bold mb-2 text-blue-800">🖐️ 我的承諾：</label>
+                    <p class="mb-2">我明白 AI 是協助學習的工具，但它不能取代我自己的__________。</p>
+                    <input type="text" id="promise-input" class="w-full border p-2 rounded" placeholder="請填入適當的詞語 (例如：思考)">
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="prevLevel(3)" class="text-gray-500 hover:text-gray-700">⬅️ 上一關</button>
+                    <button onclick="finishQuiz()" class="bg-green-600 text-white px-8 py-2 rounded hover:bg-green-700 shadow-lg font-bold">提交試卷 ✅</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden p-8 fade-in text-center">
+            <div class="mb-6">
+                <svg class="w-20 h-20 text-yellow-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">恭喜完成挑戰！</h2>
+                <p class="text-lg text-gray-600">親愛的 <span id="res-name" class="font-bold text-blue-600"></span> 同學</p>
+                <p class="text-gray-600">你已經通過了數位素養的考驗！</p>
+            </div>
+
+            <div class="bg-gray-100 p-4 rounded-lg text-left max-w-lg mx-auto mb-6">
+                <h4 class="font-bold text-gray-700 mb-2">作答檢核：</h4>
+                <ul id="score-details" class="space-y-2 text-sm">
+                    <!-- JS fills this -->
+                </ul>
+                <div class="mt-4 pt-4 border-t border-gray-300">
+                    <p class="font-bold text-blue-800">你的承諾：</p>
+                    <p id="res-promise" class="italic text-gray-700"></p>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600">重新挑戰 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLevel = 1;
+        const totalLevels = 4;
+
+        function startQuiz() {
+            const name = document.getElementById('student-name').value;
+            if(!name.trim()) {
+                alert('請輸入姓名才能開始喔！');
+                return;
+            }
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-form').classList.remove('hidden');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percent = ((currentLevel - 1) / totalLevels) * 100;
+            document.getElementById('progress-bar').style.width = percent + '%';
+        }
+
+        function nextLevel(level) {
+            // Simple validation could go here
+            document.getElementById(`level-${currentLevel}`).classList.add('hidden');
+            currentLevel = level;
+            document.getElementById(`level-${currentLevel}`).classList.remove('hidden');
+            updateProgress();
+        }
+
+        function prevLevel(level) {
+            document.getElementById(`level-${currentLevel}`).classList.add('hidden');
+            currentLevel = level;
+            document.getElementById(`level-${currentLevel}`).classList.remove('hidden');
+            updateProgress();
+        }
+
+        function finishQuiz() {
+            // Calculate Score for MC/Checkboxes
+            let score = 0;
+            let feedback = [];
+
+            // Level 1 Q2
+            const q1_2 = document.querySelector('input[name="q1_2"]:checked');
+            if (q1_2 && q1_2.value === 'correct') { score++; feedback.push("✅ 第一關：AI 原理觀念正確"); }
+            else { feedback.push("❌ 第一關：AI 資料可能有偏差"); }
+
+            // Level 2 Q2 (Checkbox)
+            const q2_2 = document.querySelectorAll('input[name="q2_2"]:checked');
+            let q2_correct = true;
+            let q2_count = 0;
+            q2_2.forEach(el => {
+                q2_count++;
+                if (el.value === 'wrong') q2_correct = false; // Selected Lunch
+            });
+            // Need to select all 3 correct ones and not the wrong one. 
+            // Simplified logic: If they selected at least one "correct" type (School/Address/Mom) and NOT "Lunch".
+            // Strict logic: Must select all 3 correct. Let's assume strict.
+            const totalCorrectOptions = 3;
+            if (q2_correct && q2_count === totalCorrectOptions) {
+                 score++; feedback.push("✅ 第二關：個資保護觀念正確");
+            } else {
+                 feedback.push("❌ 第二關：還有其他不可洩漏的個資喔 (學號、地址、家長電話)");
+            }
+
+            // Level 3 Q1
+            const q3_1 = document.querySelector('input[name="q3_1"]:checked');
+            if (q3_1 && q3_1.value === 'correct') { score++; feedback.push("✅ 第三關：辨識深偽技術"); } 
+            else { feedback.push("❌ 第三關：那是 Deepfake 技術"); }
+
+            // Level 3 Q2
+            const q3_2 = document.querySelector('input[name="q3_2"]:checked');
+            if (q3_2 && q3_2.value === 'correct') { score++; feedback.push("✅ 第三關：查證行動正確"); }
+            else { feedback.push("❌ 第三關：收到可疑影片不該轉傳"); }
+
+            // Level 4 Q1
+            const q4_1 = document.querySelector('input[name="q4_1"]:checked');
+            if (q4_1 && q4_1.value === 'correct') { score++; feedback.push("✅ 第四關：學術誠信觀念正確"); }
+            else { feedback.push("❌ 第四關：直接用 AI 寫作業是抄襲喔"); }
+
+             // Level 4 Q2
+             const q4_2 = document.querySelector('input[name="q4_2"]:checked');
+             if (q4_2 && q4_2.value === 'correct') { score++; feedback.push("✅ 第四關：負責任的使用方式"); }
+             else { feedback.push("❌ 第四關：使用 AI 應該標註"); }
+
+            // Show results
+            document.getElementById('quiz-form').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('res-name').textContent = document.getElementById('student-name').value;
+            
+            // Promise text
+            const promiseText = document.getElementById('promise-input').value || "思考";
+            document.getElementById('res-promise').textContent = `「我明白 AI 是協助學習的工具，但它不能取代我自己的 ${promiseText}。」`;
+
+            // Render feedback
+            const list = document.getElementById('score-details');
+            list.innerHTML = "";
+            feedback.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                if(item.startsWith('❌')) li.classList.add('text-red-600');
+                else li.classList.add('text-green-600');
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
